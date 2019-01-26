@@ -1,11 +1,10 @@
 Welcome to the ChrysaLisp wiki!
 
-
 ## Documentation can be built from the source with Sphinx
 
-<pre>pip install --user sphinx recommonmark sphinx_rtd_theme
-</pre>
+The installation of Requirements.txt need not be performed every time.
 
 <pre>cd doc
+pip install --user -r Requirements.txt
 make html
 </pre>
