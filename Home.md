@@ -8,3 +8,6 @@ The installation of Requirements.txt need not be performed every time.
 pip install --user -r Requirements.txt
 make html
 </pre>
+
+Then open
+<pre>ChrysaLisp/doc/_build/html/index.html</pre> in a browser
