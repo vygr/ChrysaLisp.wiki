@@ -1,3 +1,5 @@
+# 'make' error SDL.h not found
+
 If running "make" in the root gives the following error ...
 <pre><font color="#729FCF"><b>~/ChrysaLisp</b></font>$ make
 echo x86_64 &gt; arch
