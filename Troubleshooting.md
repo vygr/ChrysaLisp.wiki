@@ -19,4 +19,4 @@ make: *** [obj/Linux/x86_64/main.o] Error 1
 Then this dependency needs to be installed
 <pre>sudo apt-get install libsdl2-ttf-dev</dev>
 
-This is documented in 'README.md"
+This is documented in "README.md"
