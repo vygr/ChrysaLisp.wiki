@@ -17,27 +17,34 @@ make: *** [obj/Linux/x86_64/main.o] Error 1
 </pre>
 
 Then this dependency needs to be installed
-<pre>sudo apt-get install libsdl2-ttf-dev</dev>
+<pre>sudo apt-get install libsdl2-ttf-dev</pre>
 
 This is documented in "README.md" or "docs/Intro.md"
+
+***
 
 # make platforms fails
 
 You are running at the host OS prompt, not in the ChrysaLisp tui prompt.
 
+
+***
+
 # ./run.sh prints errors and won't stop
 
-`error: XDG_RUNTIME_DIR not set in the environment.`
-`No protocol specified`
-`error: XDG_RUNTIME_DIR not set in the environment.`
-`No protocol specified`
-`error: XDG_RUNTIME_DIR not set in the environment.`
-`No protocol specified`
-`error: XDG_RUNTIME_DIR not set in the environment.`
-`No protocol specified`
-`error: XDG_RUNTIME_DIR not set in the environment.`
-`No protocol specified`
+<pre>error: XDG_RUNTIME_DIR not set in the environment.
+No protocol specified
+error: XDG_RUNTIME_DIR not set in the environment.
+No protocol specified
+error: XDG_RUNTIME_DIR not set in the environment.
+No protocol specified
+error: XDG_RUNTIME_DIR not set in the environment.
+No protocol specified
+error: XDG_RUNTIME_DIR not set in the environment.
+No protocol specified</pre>
 
 Open another host terminal, in the same folder and run './stop.sh' (for linux)
 
+
+***
 
