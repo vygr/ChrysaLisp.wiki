@@ -50,3 +50,31 @@ No protocol specified</pre>
 
 ***
 
+# 'Operation not permitted' errors
+
+<pre>$ ./run.sh 
+cat: abi: No such file or directory
+rm: cannot remove '/tmp//000-001': Operation not permitted
+rm: cannot remove '/tmp//000-002': Operation not permitted
+rm: cannot remove '/tmp//000-003': Operation not permitted
+rm: cannot remove '/tmp//000-004': Operation not permitted
+rm: cannot remove '/tmp//000-005': Operation not permitted
+... </pre>
+
+This is due to having run './run_tui.sh' as a different user and not cleaned up.
+There are files in '/tmp/' owned by the other user.
+<pre>sudo rm /tmp/???-???</pre>
+(Be careful with this. The files are numbered sequentially '000-001' upwards)
+
+
+***
+
+# "No such file or directory" errors
+<pre>$ ./run.sh 
+cat: abi: No such file or directory
+funcs.sh: line 54: ./obj/x86_64//Linux/main: No such file or directory
+funcs.sh: line 54: ./obj/x86_64//Linux/main: No such file or directory
+funcs.sh: line 54: ./obj/x86_64//Linux/main: No such file or directory
+funcs.sh: line 54: ./obj/x86_64//Linux/main: No such file or directory</pre>
+
+To be updated
