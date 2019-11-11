@@ -43,7 +43,9 @@ No protocol specified
 error: XDG_RUNTIME_DIR not set in the environment.
 No protocol specified</pre>
 
-Open another host terminal, in the same folder and run './stop.sh' (for linux)
+* You are not running the host shell terminal as the same user as the graphical user interface
+* Open another host terminal, in the same folder and run './stop.sh' (for linux)
+* Switch to the user which owns the graphical user interface
 
 
 ***
