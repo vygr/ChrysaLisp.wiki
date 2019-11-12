@@ -69,7 +69,7 @@ There are files in '/tmp/' owned by the other user.
 
 ***
 
-# "No such file or directory" errors
+# 'No such file or directory' errors
 <pre>$ ./run.sh 
 cat: abi: No such file or directory
 funcs.sh: line 54: ./obj/x86_64//Linux/main: No such file or directory
