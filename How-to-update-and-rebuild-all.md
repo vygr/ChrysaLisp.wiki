@@ -4,6 +4,6 @@
     make clean
     make
     ./run_tui.sh
-    make all
+    make all boot
     (Control-C to quit the tui)
-    ./run_gui.sh
+    ./run.sh
