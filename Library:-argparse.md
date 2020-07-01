@@ -7,4 +7,4 @@ There are three (3) major components of `argparse`:
 2. **Commands** - Configurable grouping controls of arguments, not to be confused with Command applications.
 3. **Arguments** - Configurable switches in the form of `-f` or `--file` that are attached directly to the Parser or to commands.
 
-Each will be described in progressive detail below.
+Each will be described in progressive detail below. For a quick feel for how to setup `argparse` in a Terminal command take a look at the [head](cmd/head.lisp), [tail](cmd/tail.lisp) or [wc](cmd/wc.lisp) commands included in the ChrysaLisp repo. 
