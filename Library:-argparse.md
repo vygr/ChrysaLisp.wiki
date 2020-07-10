@@ -63,4 +63,26 @@ In our examples above note the following:
 * The result of the parse will return arguments given in this case. Later on you will see how to add your own handlers
 * Because we have no commands or arguments defined, yet, nothing of any excitement is happening
  
+Rather than have the parse results come back to the parse call, you can setup a handler on the parser that will be called regardless of the results of the parse. Change `narg.cmd` to include that callback reference in the `:handler` properties as shown below:
+
+```lisp
+(defun first-callback (self args)
+  (print "Called with " args)
+  nil)
+
+(defun create-parser (argv)
+  ; Create the base parser for the application
+  (defq parser (create-argparse (first argv) "v0.1" (rest argv)))
+  ; Set the main processor fields
+  (set-properties parser
+                  :help "Demonstrates argparse"
+                  :handler first-callback)
+  ; Return the parser
+  parser)
+
+
+>narg something -fw wicked -sw this -tw way -fw comes
+Called with ("something" "-fw" "wicked" "-sw" "this" "-tw" "way" "-fw" "comes")
+nil
+```
  
