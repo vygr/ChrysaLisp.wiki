@@ -10,18 +10,57 @@ There are three (3) major components of `argparse`:
 Each will be described in progressive detail below. For a quick feel for how to setup `argparse` in a Terminal command take a look at the [head](https://github.com/vygr/ChrysaLisp/blob/master/cmd/head.lisp), [tail](https://github.com/vygr/ChrysaLisp/blob/master/cmd/tail.lisp) or [wc](https://github.com/vygr/ChrysaLisp/blob/master/cmd/wc.lisp) commands included in the ChrysaLisp repo. 
 
 ### The basics
-The following is a bare bones example for a command called 'foo' that demonstrates the two built argument switches `-h,--help and -v,--version`:
+The following is a bare bones example for a command called 'foo' that demonstrates the two built argument switches `-h,--help and -v,--version`. Copy the following as `narg.lisp` to the `cmd/` folder
 
 ```lisp
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; nargs - An argparse example
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;imports
+(import 'class/lisp.inc)
+(import 'lib/argparse/argparse.inc)
+
 (defun create-parser (argv)
-  (create-argparse (first argv) "v0.1" (rest argv))) ; <- Assumes first entry in argv is the name of the command/program
+  ; Create the base parser for the application
+  (defq parser (create-argparse (first argv) "v0.1" (rest argv)))
+  ; Set one of the main processor fields
+  (set-properties parser :help "Demonstrates argparse")
+  ; Return the parser
+  parser)
 
 ; Command entry point
 (defun main ()
   ;initialize pipe details and command args, abort on error
   (when (defq stdio (create-stdio))
     (defq ap (create-parser (stdio-get-args stdio)))
-    (parse ap)))
+    (print (parse ap))))
 
 ```
+Outcomes:
+```lisp
+>narg -h
+usage: narg [-h] [-v] {} ...
 
+Demonstrates argparse
+
+optional arguments:
+    -h,--help                 displays application help and exits
+    -v,--version              displays application version and exits
+
+("-h")
+
+>narg -v 
+narg  v0.1
+("-v")
+
+>narg something -fw wicked -sw this -tw way -fw comes
+("something" "-fw" "wicked" "-sw" "this" "-tw" "way" "-fw" "comes")
+```
+In our examples above note the following:
+* "-h" and "-v" switches (help and version respectively) are automatically generated for you
+* The default handlers for these two switches handle printing out the relevant information
+* The result of the parse will return arguments given in this case. Later on you will see how to add your own handlers
+* Because we have no commands or arguments defined, yet, nothing of any excitement is happening
+ 
+ 
