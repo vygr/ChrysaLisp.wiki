@@ -88,16 +88,31 @@ nil
  
 ### argparse settings
 
-| setting | description | type |
-| ------ | ------------| ----- |
-| :arguments      | Collection of arguments | list |
-| :commands       | Collection of commands | list |
-| :in_args            | Original string preserved | list |  
-| :application        | Placeholder for app name | string |
-| :version            | Placeholder for version | string |
-| :required          | Does it requires free form input | boolean
-| :counter    | Max freeform input | integer | 
-| :type       | Type of freeform input | keyword symbol |
-| :validator        | Free form value validator | function | 
-| :handler          | Handler for resulting parsed input | function |
-| :help              | Placeholder for help text | string |
+| setting | description | type | notes |
+| ------ | ------------| ----- | ----- |
+| :arguments      | Collection of arguments | list | extended with `(add-argument ...)` |
+| :commands       | Collection of commands | list | extended with `(add-command ...)` |
+| :in_args            | Original string preserved | list | passed in to `(create-argparse ...)` | 
+| :application        | Placeholder for app name | string | `(create-argparse ...)` |  
+| :version            | Placeholder for version | string | `(create-argparse ...)` | 
+| :required          | Does it requires free form input | boolean | not implemented yet |
+| :counter    | Max input | integer | count of values passed in for parser |
+| :type       | Expected type of argument | keyword symbol | deprecated |
+| :validator        | Value validator | function | predefined or supplied validation function |
+| :handler          | Handler for results | function | handler function |
+| :help              | Placeholder for help text | string | Application help string |
+
+### prebuilt validators
+
+Validators are in the form: `(validator-name argparse-object value)`
+
+| function | description |
+| -------- | ----------- |
+| validate-none | throws exception |
+| validate-count | exception if :counter is 0 but input was found. called by other validators |
+| validate-string | exception if argument is not a string |
+| validate-integer-pos | exception if argument is not a positive integer |
+| validate-integer-any | exception if argument is not a positive or negative integer |
+| validate-file | exception if nil, empty string or not a string |
+| validate-file-exists | exception if file not found |
+| validate-file-not-exists | exception if file is found |
