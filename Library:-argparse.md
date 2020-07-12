@@ -54,16 +54,15 @@ optional arguments:
 narg  v0.1
 ("-v")
 
->narg something -fw wicked -sw this -tw way -fw comes
-("something" "-fw" "wicked" "-sw" "this" "-tw" "way" "-fw" "comes")
 ```
 In our examples above note the following:
 * "-h" and "-v" switches (help and version respectively) are automatically generated for you
 * The default handlers for these two switches handle printing out the relevant information
-* The result of the parse will return arguments given in this case. Later on you will see how to add your own handlers
 * Because we have no commands or arguments defined, yet, nothing of any excitement is happening
- 
-Rather than have the parse results come back to the parse call, you can setup a handler on the parser that will be called regardless of the results of the parse. Change `narg.cmd` to include that callback reference in the `:handler` properties as shown below:
+
+### Simple arguments
+
+The main parser can have arguments and commands. We can declare an argument to the main parser or any of it's `command` children, described later, in essentially the same way. In addition, rather than have the parse results come back to the parse call, you can setup a handler on the parser that will be called with the results of the parse. Change `narg.cmd` to add an argument `:counter` and include a callback reference in the `:handler` properties as shown below:
 
 ```lisp
 (defun first-callback (self args)
@@ -77,27 +76,42 @@ Rather than have the parse results come back to the parse call, you can setup a 
   (set-properties parser
                   :help "Demonstrates argparse"
                   :handler first-callback)
+
+  ; Include an arbitrary count argument
+  (add-argument
+    parser
+    (set-properties (create-argument
+                      '("-c" "--count")
+                      "count of lines from bottom of file to display")
+                    :validator validate-integer-pos
+                    :counter 1
+                    :dest :count))
+
   ; Return the parser
   parser)
 
+>narg -c 10
+Called with (:count 10)
 
->narg something -fw wicked -sw this -tw way -fw comes
-Called with ("something" "-fw" "wicked" "-sw" "this" "-tw" "way" "-fw" "comes")
-nil
+>narg -t 10
+Error: Unrecognized flag   < "-t" > File: ChrysaLisp(0)
+
+>narg -c foo
+Error: Validation: expected positive integer, found  < "foo" > File: ChrysaLisp(0)
+
 ```
  
 ### argparse settings
 
 | setting | description | type | notes |
 | ------ | ------------| ----- | ----- |
-| :arguments      | Collection of arguments | list | extended with `(add-argument ...)` |
-| :commands       | Collection of commands | list | extended with `(add-command ...)` |
+| :arguments      | Collection of arguments | list | extended with `(add-argument parser argument)` |
+| :commands       | Collection of commands | list | extended with `(add-command parser command)` |
 | :in_args            | Original string preserved | list | passed in to `(create-argparse ...)` | 
 | :application        | Placeholder for app name | string | `(create-argparse ...)` |  
 | :version            | Placeholder for version | string | `(create-argparse ...)` | 
 | :required          | Does it requires free form input | boolean | not implemented yet |
 | :counter    | Max input | integer | count of values passed in for parser |
-| :type       | Expected type of argument | keyword symbol | deprecated |
 | :validator        | Value validator | function | predefined or supplied validation function |
 | :handler          | Handler for results | function | handler function |
 | :help              | Placeholder for help text | string | Application help string |
