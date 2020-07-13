@@ -106,7 +106,7 @@ Error: Validation: expected positive integer, found  < "foo" > File: ChrysaLisp(
 | setting | description | type | notes |
 | ------ | ------------| ----- | ----- |
 | :arguments      | Collection of arguments | list | extended with `(add-argument parser argument)` |
-| :commands       | Collection of commands | list | extended with `(add-command parser command)` [commands](argparse#commands) |
+| :commands       | Collection of commands | list | extended with `(add-command parser command)`. See [commands](Library:argparse#commands) |
 | :in_args            | Original string preserved | list | passed in to `(create-argparse ...)` | 
 | :application        | Placeholder for app name | string | `(create-argparse ...)` |  
 | :version            | Placeholder for version | string | `(create-argparse ...)` | 
