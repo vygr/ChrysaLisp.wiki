@@ -105,17 +105,18 @@ Error: Validation: expected positive integer, found  < "foo" > File: ChrysaLisp(
 
 | setting | description | type | notes |
 | ------ | ------------| ----- | ----- |
-| :arguments      | Collection of arguments | list | extended with `(add-argument parser argument)` |
-| :commands       | Collection of commands | list | extended with `(add-command parser command)`. See [commands](Library:argparse#commands) |
+| :arguments      | Collection of arguments | list | extended with `(add-argument parser argument)` See [arguments](argparse#arguments) below|
+| :commands       | Collection of commands | list | extended with `(add-command parser command)`. See [commands](argparse#commands) below|
 | :in_args            | Original string preserved | list | passed in to `(create-argparse ...)` | 
 | :application        | Placeholder for app name | string | `(create-argparse ...)` |  
 | :version            | Placeholder for version | string | `(create-argparse ...)` | 
 | :required          | Does it requires free form input | boolean | not implemented yet |
 | :counter    | Max input | integer | count of values passed in for parser |
-| :validator        | Value validator | function | predefined or supplied validation function |
+| :validator        | Value validator | function | predefined or supplied validation function. See [validators](argparse#prebuilt-validatos) below |
 | :handler          | Handler for results | function | handler function |
 | :help              | Placeholder for help text | string | Application help string |
 
+## arguments
 
 ## commands
 
