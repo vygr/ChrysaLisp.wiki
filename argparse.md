@@ -112,7 +112,7 @@ Error: Validation: expected positive integer, found  < "foo" > File: ChrysaLisp(
 | :version            | Placeholder for version | string | `(create-argparse ...)` | 
 | :required          | Does it requires free form input | boolean | not implemented yet |
 | :counter    | Max input | integer | count of values passed in for parser |
-| :validator        | Value validator | function | predefined or supplied validation function. See [validators](argparse#prebuilt-validatos) below |
+| :validator        | Value validator | function | predefined or supplied validation function. See [validators](argparse#prebuilt-validators) below |
 | :handler          | Handler for results | function | handler function |
 | :help              | Placeholder for help text | string | Application help string |
 
