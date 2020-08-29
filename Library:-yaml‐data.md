@@ -10,3 +10,32 @@ Basic YAML parser yearning to hit 1.2 parity.
 6. Scalability 
 
 ### Deserialize
+**Test File Content**
+```yaml
+#
+# YAML Test file for yaml-data
+#
+---
+
+Defaults: {
+  Caldef: {
+    Country: US,
+    NoConstraint: [[0, 0]],
+    Weekday: [[0, 9], [17, 24]],
+    Weekend: [[0, 24]]
+  }
+}
+...
+```
+**In ChrysaLisp REPL**
+```lisp
+ChrysaLisp Terminal 1.5
+>lisp
+ChrysaLisp 1.3
+Press ESC/Enter to exit.
+(import 'lib/yaml-data/yaml-data.lisp)
+nil
+(yaml-read '../LTEST/test.yaml)
+((:super_clz :clz_properties "Defaults" (:super_clz :clz_properties "Caldef" (:super_clz :clz_properties "Country" "US" "NoConstraint" (("0" "0")) "Weekday" (("0" "9") ("17" "24")) "Weekend" (("0" "24"))))))
+```
+_**Note:**_ Keys in YAML maps are kept as strings in ChyrsaLisp properties... options coming to overcome this!
