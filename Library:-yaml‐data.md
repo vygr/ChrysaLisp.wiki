@@ -34,8 +34,33 @@ ChrysaLisp Terminal 1.5
 ChrysaLisp 1.3
 Press ESC/Enter to exit.
 (import 'lib/yaml-data/yaml-data.lisp)
-nil
-(yaml-read '../LTEST/test.yaml)
-((:super_clz :clz_properties "Defaults" (:super_clz :clz_properties "Caldef" (:super_clz :clz_properties "Country" "US" "NoConstraint" (("0" "0")) "Weekday" (("0" "9") ("17" "24")) "Weekend" (("0" "24"))))))
+
+; As the read returns a 'document' collection, we are interested in the first one
+; yaml-data.lisp includes lib/xtras/xtras.inc
+
+(defq y0 (first (yaml-read '../LTEST/test.yaml)))
+
+; We get the first map using string map keys
+
+(getp y0 "Defaults")
+(:super_clz :clz_properties "Caldef" (:super_clz :clz_properties "Country" "US" "NoConstraint" (("0" "0")) "Weekday" (("0" "9") ("17" "24")) "Weekend" (("0" "24"))))
+
+; As we do with subsequent nested types
+
+(getp (getp y0 "Defaults") "Caldef")
+(:super_clz :clz_properties "Country" "US" "NoConstraint" (("0" "0")) "Weekday" (("0" "9") ("17" "24")) "Weekend" (("0" "24")))
+
+(getp (getp (getp y0 "Defaults") "Caldef") "Weekday")
+(("0" "9") ("17" "24"))
+
+; Of course you could always use the super-fantastic 'get-in' properties function
+; (defun-bind get-in (p &rest kws)
+  ; (get-in (properties kw...)) -> value | nil
+  ; Returns the value in a nested properties structure
+  ; where kws is a sequence (list) of keys. Returns nil
+  ; if a key is not present
+
+(get-in y0 "Defaults" "Caldef" "Weekday")
+(("0" "9") ("17" "24"))
 ```
 _**Note:**_ Keys in YAML maps are kept as strings in ChyrsaLisp properties... options coming to overcome this!
