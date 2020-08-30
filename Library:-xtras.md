@@ -10,6 +10,10 @@ The `xtras` library provides a smorgasbord of functions for the Lisp programmer.
 ### Predicates
 ```lisp
 
+(defun-bind nil? (_)
+  ; (nil? o) -> bool
+  ; Returns true if nil
+
 (defun-bind neg? (_)
   ; (neg? num) -> bool
   ; Returns true if negative number
@@ -73,6 +77,16 @@ The `xtras` library provides a smorgasbord of functions for the Lisp programmer.
 
 ```
 ### Properties
+Properties are a lite-weight approximation of associative structures (e.g. maps, dictionaries, etc.). It uses the familiar concepts of keys and values.
+
+Keys can be `keywords`, `numbers`, `symbols` or `strings`.
+
+#### Constructing a properties object (examples in REPL)
+```lisp
+>lisp lib/xtras/xtras.inc
+```
+
+
 ### Dictionaries
 ### Walker
 ### Miscellaneous 
