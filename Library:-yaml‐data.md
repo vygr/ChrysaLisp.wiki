@@ -2,12 +2,12 @@
 Basic YAML parser yearning to hit 1.2 parity.
 
 #### Goals
-1. Deserialize from YAML lists and maps to ChyrsaLisp list and properties data structures
-2. Serialize from ChrysaLisp lists and properties to YAML lists and maps
-3. Support native type conversions (i.e. string "3" to integer). DateTime will depend on support in ChrysaLisp.
-4. Optionally convert YAML map keys and values to ChrysaLisp keywords (e.g. `yaml_key: ":yaml_value"` to `:yaml_key :yaml_value`) 
-5. Support Anchors, Aliases and Tags. Not sure about Directives yet
-6. Scalability 
+1. Deserialize from YAML lists and maps to ChyrsaLisp list and properties data structures.. **Working**
+2. Serialize from ChrysaLisp lists and properties (from `xtras` to YAML lists and maps.. **Working**
+3. Support native type conversions (i.e. string "3" to integer). DateTime will depend on support in ChrysaLisp... _TODO_
+4. Optionally convert YAML map keys and values to ChrysaLisp keywords (e.g. `yaml_key: ":yaml_value"` to `:yaml_key :yaml_value`)... _TODO_ 
+5. Support Anchors, Aliases and Tags. Not sure about Directives yet... _TODO_
+6. Scalability... _TODO_ 
 
 ### Deserialize
 **Test File Content**
@@ -64,3 +64,47 @@ Press ESC/Enter to exit.
 (("0" "9") ("17" "24"))
 ```
 _**Note:**_ Keys in YAML maps are kept as strings in ChyrsaLisp properties... options coming to overcome this!
+
+### Serialize
+**In ChrysaLisp REPL**
+```lisp
+ChrysaLisp Terminal 1.5
+>lisp
+ChrysaLisp 1.3
+Press ESC/Enter to exit.
+(import 'lib/yaml-data/yaml-data.lisp)
+
+; As the read returns a 'document' collection, we are interested in the first one
+; yaml-data.lisp includes lib/xtras/xtras.inc
+
+(defq y0 (first (yaml-read '../LTEST/test.yaml)))
+(:super_clz :clz_properties "Defaults" (:super_clz :clz_properties "Caldef" (:super_clz :clz_properties "Country" "US" "NoConstraint" (("0" "0")) "Weekday" (("0" "9") ("17" "24")) "Weekend" (("0" "24")))))
+
+(yaml-write '../LTEST/out.yaml y0)
+```
+
+Results are currently written out in block-mode. Flow-mode will be available as an option in future iterations.
+
+```yaml
+# Output to YAML example. 
+---
+Defaults: 
+  Caldef: 
+    Country:     US
+    NoConstraint: 
+      -
+        - 0
+        - 0
+    Weekday: 
+      -
+        - 0
+        - 9
+      -
+        - 17
+        - 24
+    Weekend: 
+      -
+        - 0
+        - 24
+...
+```
