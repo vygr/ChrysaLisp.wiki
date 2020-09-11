@@ -60,7 +60,7 @@ Press ESC/Enter to exit.
   ; where kws is a sequence (list) of keys. Returns nil
   ; if a key is not present
 
-(get-in y0 "Defaults" "Caldef" "Weekday")
+(getp-in y0 "Defaults" "Caldef" "Weekday")
 (("0" "9") ("17" "24"))
 ```
 _**Note:**_ Keys in YAML maps are kept as strings in ChyrsaLisp properties... options coming to overcome this!
