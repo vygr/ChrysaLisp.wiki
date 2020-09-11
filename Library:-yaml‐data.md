@@ -53,8 +53,8 @@ Press ESC/Enter to exit.
 (getp (getp (getp y0 "Defaults") "Caldef") "Weekday")
 (("0" "9") ("17" "24"))
 
-; Of course you could always use the super-fantastic 'get-in' properties function
-; (defun-bind get-in (p &rest kws)
+; Of course you could always use the super-fantastic 'getp-in' properties function
+; (defun-bind getp-in (p &rest kws)
   ; (get-in (properties kw...)) -> value | nil
   ; Returns the value in a nested properties structure
   ; where kws is a sequence (list) of keys. Returns nil
