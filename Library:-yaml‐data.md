@@ -1,7 +1,9 @@
 ## yaml-data
-Basic YAML parser yearning to hit 1.2 parity.
+There are two aspects to the `yaml-data` library:
+1. `lib/yaml-data/yaml-data.lisp`: Basic YAML parser yearning to hit 1.2 parity.
+2. `lib/yaml-data/yaml-xchange.lisp`: Lite-weight object to string serializer and string to object deserializer. This is experimental as potential `mail` data structure interchange 
 
-#### Goals
+#### Basic YAML Parser Goals
 1. Deserialize from YAML lists and maps to ChyrsaLisp list and properties data structures.. **Working**
 2. Serialize from ChrysaLisp lists and properties (from `xtras` to YAML lists and maps.. **Working**
 3. Support native type conversions (i.e. string "3" to integer). DateTime will depend on support in ChrysaLisp... _TODO_
@@ -9,7 +11,7 @@ Basic YAML parser yearning to hit 1.2 parity.
 5. Support Anchors, Aliases and Tags. Not sure about Directives yet... _TODO_
 6. Scalability... _TODO_ 
 
-### Deserialize
+### Reading a YAML file
 **Test File Content**
 ```yaml
 #
@@ -65,7 +67,7 @@ Press ESC/Enter to exit.
 ```
 _**Note:**_ Keys in YAML maps are kept as strings in ChyrsaLisp properties... options coming to overcome this!
 
-### Serialize
+### Writing a YAML file
 **In ChrysaLisp REPL**
 ```lisp
 ChrysaLisp Terminal 1.5
