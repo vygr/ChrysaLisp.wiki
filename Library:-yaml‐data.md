@@ -6,10 +6,11 @@ There are two aspects to the `yaml-data` library:
 #### Basic YAML Parser Goals
 1. Deserialize from YAML lists and maps to ChyrsaLisp list and properties data structures.. **Working**
 2. Serialize from ChrysaLisp lists and properties (from `xtras` to YAML lists and maps.. **Working**
-3. Support native type conversions (i.e. string "3" to integer). DateTime will depend on support in ChrysaLisp... _TODO_
-4. Optionally convert YAML map keys to ChrysaLisp keywords (e.g. "yaml_key": to `:yaml_key` )... **Working** 
-5. Support Anchors, Aliases and Tags. Not sure about Directives yet... _TODO_
-6. Scalability... _TODO_ 
+3. Support native type conversions (i.e. integers, booleans)... **Working** 
+4. Decimals, negatives and DateTime will depend on support in ChrysaLisp... _TODO_
+5. Optionally convert YAML map keys to ChrysaLisp keywords (e.g. "yaml_key": to `:yaml_key` )... **Working** 
+6. Support Anchors, Aliases and Tags. Not sure about Directives yet... _TODO_
+7. Scalability... _TODO_ 
 
 ### Reading a YAML file
 **Test File Content**
