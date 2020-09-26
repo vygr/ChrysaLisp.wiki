@@ -80,9 +80,38 @@ Keys can be `keywords`, `numbers`, `symbols` or `strings`.
 #### Constructing a properties object (examples in REPL)
 ```lisp
 >lisp lib/xtras/xtras.inc
+(defq p0 (properties :a 0 :b 1 :c 2)) ; Create a properties list with key/value pairs
+(:a 0 :b 1 :c 2 :super_clz :clz_properties)
+
+; Getters
+(getp p0 :c) ; Fetch the value for key in properties list
+2
+(getp p0 :d) ; Attempt to fetch non-existent key value returns nil
+nil
+(getp p0 :d "Not Found") ; Provide a default value to return if key not found
+"Not Found"
+
+; Setters
+(setp! p0 :c 3) ; Change the value at key ':c'
+(:a 0 :b 1 :c 3 :super_clz :clz_properties)
+(setp! p0 :d 4) ; Attempt to set a value for a key that does not exist
+Error: Key :d does not exist  < (:a 0 :b 1 :c 3 :super_clz :clz_properties) > File: stdin(6)
+(setp! p0 :d 4 t) ; If key does not exist, providing 't' adds it
+(:a 0 :b 1 :c 3 :super_clz :clz_properties :d 4)
+(setsp! p0 :a "a" :b "b" :c 0 :h 9 :z 13) ; Provide multiple key/values to update. Will add key/value if key does not exist
+(:a "a" :b "b" :c 0 :super_clz :clz_properties :d 4 :h 9 :z 13)
+
+; Keys can be :keywords "Strings" or numbers
+(defq p1 (properties "Food" :editable 1 "One" :two 2))
+("Food" :editable 1 "One" :two 2 :super_clz :clz_properties)
+
+; Of course the functions work
+(getp p1 "Food")
+:editable
+(setp! p1 1 "One is good enough")
+("Food" :editable 1 "One is good enough" :two 2 :super_clz :clz_properties)
+
 ```
 
-
-### Dictionaries
 ### Walker
 ### Miscellaneous 
