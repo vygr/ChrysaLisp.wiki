@@ -54,14 +54,6 @@ The `xtras` library provides a smorgasbord of functions for the Lisp programmer.
   ; (seq? form) -> bool
   ; Returns true if argument is a sequence type (list or string)
 
-(defun-bind empty? (_)
-  ; (empty? form) -> bool
-  ; Returns true if form is empty
-
-(defun-bind nempty? (_)
-  ; (nempty? form) -> bool
-  ; Returns true if form is not empty
-
 (defun-bind def? (_ &optional e)
   ; (def? sym [env]) -> bool
   ; Returns t if sym is defined in environment
@@ -74,6 +66,10 @@ The `xtras` library provides a smorgasbord of functions for the Lisp programmer.
 (defun-bind kw? (_)
   ; (kw? el) -> bool
   ; Returns true if argument is a keyword
+
+(defun-bind truthy? (_)
+  ; (truthy? el) -> bool
+  ; Returns true if either value is not nil or list is not empty
 
 ```
 ### Properties
