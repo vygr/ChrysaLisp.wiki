@@ -1,1 +1,1 @@
-Under construction
+The logging library enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
