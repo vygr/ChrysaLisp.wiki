@@ -2,9 +2,9 @@
 The logging libraries enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
 
 ###  Key Concepts
-* **Loggers** - the object used to manage messages to the Logging Service
-* **Handlers** - defines the characteristics of how log messages are handled
-* **Log levels** - define the set of levels (Debug, Info, Warning, Error, Critical) supported by the Logging Service
+* **Logger** - the object used to manage messages to the Logging Service
+* **Handler** - defines the characteristics of how log messages are handled
+* **Log level** - define the set of levels (Debug, Info, Warning, Error, Critical) supported by the Logging Service
 
 ### Core Aspects
 1. _**Anchors**_ - Using a logging anchor, at top level commands and applications, establishes a canonical handler that will be used by any downstream imports that create loggers. All log messages will be directed to the handler defined by the anchor. Establishing an anchor also creates a logger.
@@ -14,7 +14,7 @@ The logging libraries enables logging for Lisp commands, applications and librar
 Anchors are established, but not limited to, creation of a common handler by a command or application. This enables downstream, or imported, Lisp module Loggers to inherit the Anchor's handler so log messages from the Anchor and Loggers have a common context.
 
 #### Creating the Anchor handler and Logger
-Creating an an Anchor requires importing the `lib/logging/loganchor.inc` prior to any other import for the command or application. Here is an example, create the file `cmd/logsamp.lisp` and paste the following content:
+Creating an Anchor requires importing the `lib/logging/loganchor.inc` prior to any other import for the command or application. Here is an example you can run, first create the file `cmd/logsamp.lisp` and paste the following content:
 
 ```lisp
 
@@ -89,4 +89,73 @@ handlers:
     formatter: :standard      ; WIP: Configurable formatter for messages sent to service
 ...
 ```
+### Loggers
+Loggers are established in any module where logging of messages is desired. 
 
+#### Creating the Logger
+As noted prior, the creation of a logger, may inherit from an Anchor handler or optionally use other handlers. Creating a Logger requires importing the `lib/logging/logging.inc`. 
+
+Let's modify our Anchor example to include a 'log aware' library. Presume that the functions of the library 'parse' the command line arguments (just a list).
+
+First create the file `lib/logchld/logchld.inc` and paste the following content:
+```lisp
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; logchld - an example of logger inheriting from Anchor
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(import "lib/logging/logging.inc")          ; 1
+
+(defq chldlog (create-logger "logchld"))    ; 2
+
+(defun cmdline-parse (args)
+  ; (somefunc args) -> nil
+  ; Parses command line arguments
+  (defq
+    cmd  (first args)
+    flp  (reverse (rest args))
+    cnt  1)
+  (log-info chldlog "cmdline-parse called")
+  (while (defq arg (pop flp))
+     (log-info chldlog (str "Arg_" cnt " = " arg))
+     (setq cnt (inc cnt))))
+```
+**Description:**
+1. This imports the `logging` functions.
+2. The `create-logger` function will create a logger. The string provided to the argument becomes part of the log message so to easily identify what part of the code it came from.
+
+Rework the `logsamp.lisp` code to include the new library and call its functions. 
+```lisp
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; logsamp - an example of logging anchors, handlers and messages
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; Non-logging imports
+(import "class/lisp.inc")
+
+; log anchor import
+(import "lib/logging/loganchor.inc")      ; 1
+(defq samplogger (log-anchor "logsamp"))  ; 2
+
+; Child imports modules
+(import "lib/logchld/logchld.inc")        ; 3
+
+(defun main ()
+  ;initialize pipe details and command args, abort on error
+  (log-info samplogger "Starting 'logsamp' and calling 'logchld")
+  (when (defq stdio (create-stdio))
+    (cmdline-parse (stdio-get-args stdio))))   ; 4
+```
+
+Finally, run the command again:
+
+```>logsamp one two three```
+
+We can then inspect the `logsamp.log` file to verify it's working:
+```
+$ cat logsamp.log
+Thu Nov 12 10:04:06 UTC 2020 [INFO] logsamp: Starting 'logsamp' and calling 'logchld
+Thu Nov 12 10:04:06 UTC 2020 [INFO] logchld: cmdline-parse called
+Thu Nov 12 10:04:06 UTC 2020 [INFO] logchld: Arg_1 = one
+Thu Nov 12 10:04:06 UTC 2020 [INFO] logchld: Arg_2 = two
+Thu Nov 12 10:04:06 UTC 2020 [INFO] logchld: Arg_3 = three
+```
