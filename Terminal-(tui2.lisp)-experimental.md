@@ -22,9 +22,9 @@ ChrysaLisp Terminal-2 0.1 - experimental
 
 Switches:
  -h   prints this help
- -x   prints session variables
- -x+  adds value to session (e.g. -x+ name Jane Doe
- -x-  removes value from session (e.g. -x- name)
+ -e   prints session variables
+ -e+  adds value to session (e.g. -e+ name Jane Doe
+ -e-  removes value from session (e.g. -e- name)
  -c   re-executes last command
 
 Additioinal Commands:
@@ -33,16 +33,18 @@ Additioinal Commands:
     >ls arg ; List directory content of arg path
 
  cd   Change directory (not implemented)
+ rm   Remove file or directory (not implemented)
 
 Other:
  @session-var   replaces @session-var with value
    example:
-    >-x+ name Jane Doe
+    >-e+ name Jane Doe
     >echo @name ; results in 'echo Jane Doe
 
->-x
+>-e
 Session vars:
  :cwd -> ../ChrysaLisp
+ :cpth -> cmd
  :lsc ->
  :prompt -> >
 >
