@@ -17,7 +17,7 @@ In `./run_tui.bat`, in the last line of the file, replace `apps/termina/tui.lisp
 ### Usage
 ```
 $ ./run_tui.sh 2
-ChrysaLisp Terminal-2 0.1 - experimental
+ChrysaLisp Terminal-2 0.6 (experimental)
 >-h
 
 Switches:
@@ -30,10 +30,14 @@ Switches:
 Additioinal Commands:
  ls   List directory content. Usage:
     >ls     ; Lists current working directory files
-    >ls arg ; List directory content of arg path
 
- cd   Change directory (not implemented)
- rm   Remove file or directory (not implemented)
+ cd   Change directory. Usage:
+    >cd newpath ; Change directory to newpath
+
+ cp     Copies a file (not implemented)
+ mkdir  Makes a directory (not implemented)
+ mv     Moves a file (not implemented)
+ rm     Remove file or directory (not implemented)
 
 Other:
  @session-var   replaces @session-var with value
@@ -41,11 +45,22 @@ Other:
     >-e+ name Jane Doe
     >echo @name ; results in 'echo Jane Doe
 
+>-e+ funk Charlie Rose
 >-e
 Session vars:
- :cwd -> ../ChrysaLisp
- :cpth -> cmd
- :lsc ->
- :prompt -> >
+ USER -> me
+ HOME -> /Users/me
+ PWD -> /Users/me/ChrysaLisp
+ OS -> Darwin
+ CPU -> x86_64
+ ABI -> AMD64
+ PROMPT -> >
+ LASTC -> nil
+ PATH -> cmd;apps
+ PATH_SEP -> /
+ TZ -> UTC
+ funk -> Charlie Rose
+>echo @funk
+Charlie Rose
 >
 ``` 
