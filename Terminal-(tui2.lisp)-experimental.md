@@ -20,6 +20,8 @@ $ ./run_tui.sh 2
 ChrysaLisp Terminal-2 0.6 (experimental)
 >-h
 
+ChrysaLisp Terminal-2 0.8 (experimental)
+
 Switches:
  -h   prints this help
  -e   prints session variables
@@ -28,15 +30,27 @@ Switches:
  -c   re-executes last command
 
 Additioinal Commands:
- ls   List directory content. Usage:
+
+ date - Displays current date and time
+
+ ls - List directory content. Usage:
     >ls     ; Lists current working directory files
 
- cd   Change directory. Usage:
+ cd - Changes directory. Usage:
     >cd newpath ; Change directory to newpath
 
  cp     Copies a file (not implemented)
- mkdir  Makes a directory (not implemented)
+
+ mkdir - Makes directories. Usage:
+    >mkdir path ...      ; Fails if intermediate segment of path does not exist
+    >mkdir -p path ...   ; Creates intermediates segments of path if needed
+
  mv     Moves a file (not implemented)
+
+ pwd - Print current directory. Usage:
+    >cd newpath
+    >pwd  ; /Users/yourname/newpath
+
  rm     Remove file or directory (not implemented)
 
 Other:
@@ -46,11 +60,13 @@ Other:
     >echo @name ; results in 'echo Jane Doe
 
 >-e+ funk Charlie Rose
->-e
+
+>-e ; Your output may look different if you've set new vars
 Session vars:
  USER -> me
  HOME -> /Users/me
  PWD -> /Users/me/ChrysaLisp
+ HE_VER -> 1
  OS -> Darwin
  CPU -> x86_64
  ABI -> AMD64
@@ -58,8 +74,9 @@ Session vars:
  LASTC -> nil
  PATH -> cmd;apps
  PATH_SEP -> /
- TZ -> UTC
+ TZ -> EST
  funk -> Charlie Rose
+
 >echo @funk
 Charlie Rose
 >
