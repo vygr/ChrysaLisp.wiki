@@ -25,7 +25,7 @@ The `yaml-data` library (`lib/xchange/yaml-data.inc`: is a Basic YAML parser yea
 ---
 
 Defaults: {
-  Caldef: {
+  CalDefault: {
     Country: US,
     NoConstraint: [[0, 0]],
     Weekday: [[0, 9], [17, 24]],
@@ -54,7 +54,7 @@ Press ESC/Enter to exit.
   ; where kws is a sequence (list) of keys. Returns nil
   ; if a key is not present
 
-(gets-in y0 :Defaults :Caldef :Weekday)
+(gets-in y0 :Defaults :CalDefault :Weekday)
 (("0" "9") ("17" "24"))
 ```
 
