@@ -1,6 +1,6 @@
 
 ## Linux/MacOS
-1. Fetch the latest Chyrsalisp from GitHub
+1. Fetch the latest ChyrsaLisp from GitHub
 2. In a terminal:
 ```
 $ cd ChrysaLisp
@@ -11,7 +11,7 @@ $ ./stop.sh
 ```
 
 ## Windows
-1. Fetch the latest Chyrsalisp from GitHub
+1. Fetch the latest ChyrsaLisp from GitHub
 2. In a terminal window:
 ```
 $ cd ChrysaLisp
