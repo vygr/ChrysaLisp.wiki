@@ -22,7 +22,15 @@ For many simple commands like `echo` you can manage the arguments in your comman
 
 ## argpclz
 
+The `argpclz` library reduces the burden of parsing the command line arguments. It has configurability to address most command command line parse/verify activities and it is extensible if the command author requires.
 
+There are three (3) primary classes in the library:
+
+1. `argparse` this is the primary class and main 'workhorse'. You commonly create 1 argparse instance for 1 list of argument strings, as is what is returned from `(stdio-get-args)` 
+2. `switch` Switches are optional argument handlers although they may also be set as 'required'.
+3. `command` Commands are required argument handlers.
+
+Each will be covered in more detail.
  
 ## argparse
 
