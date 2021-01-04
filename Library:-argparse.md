@@ -1,6 +1,28 @@
+# **Note:** 
+The argparse.inc is being deprecated. New usage should: `(import "lib/argparse/argpclz.lisp")` instead.
+You can still reference the deprecated information [here](#argparse)
+
+## Command line parsing
+When you write a terminal command in ChrysaLisp it is common to setup `stdio` and fetch any arguments passed with the command invocation:
+
+```lisp
+; Command entry point
+; Imports
+; Function definitions 
+; etc.
+
+(defun main ()
+  ;initialize pipe details and command args, abort on error
+  (when (defq stdio (create-stdio))
+    (defq
+      args  (stdio-get-args stdio))
+    (print args)))
+```
+
+ 
 ## argparse
 
-The `argparse` library that is intended to ease the burden of writing and re-writing argument string parsers for each program. The program defines what arguments it requires and `argparse` will do the heavy lifting to parse input strings. However; because it is not tied _**directly**_ to the command line arguments it can also be used in other situations.
+The `argparse` library is intended to ease the burden of writing and re-writing argument string parsers for each program. The program defines what arguments it requires and `argparse` will do the heavy lifting to parse input strings. However; because it is not tied _**directly**_ to the command line arguments it can also be used in other situations.
 
 There are three (3) major components of `argparse`:
 1. **argparse** - Base construct with built in `help` and `version` handlers (prints to stdout), configurable execution handlers and container of commands and arguments. It also detects invalid arguments in the input string and issues errors automatically.
