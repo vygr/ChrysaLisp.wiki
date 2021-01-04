@@ -16,6 +16,13 @@ $ ./stop.sh
 ```
 $ cd ChrysaLisp
 $ install
+$ stop
 ```
 
-In either, you are now ready to run the ChrysaLisp TUI or GUI!
+3. OR... in a Powershell window:
+```
+$ .\install.bat
+$ .\stop.bat
+```
+
+You are now ready to run the ChrysaLisp TUI or GUI!
