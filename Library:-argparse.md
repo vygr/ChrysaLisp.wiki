@@ -6,9 +6,8 @@ You can still reference the deprecated information [here](#argparse)
 When you write a terminal command in ChrysaLisp it is common to setup `stdio` and fetch any arguments passed with the command invocation:
 
 ```lisp
-; Command entry point
-; Imports
-; Function definitions 
+; import libraries, etc.
+; Declare functions, etc. 
 ; etc.
 
 (defun main ()
