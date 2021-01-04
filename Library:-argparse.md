@@ -28,8 +28,6 @@ There are three (3) major components of `argparse`:
 2. **commands** - Configurable grouping controls of arguments, not to be confused with Command applications.
 3. **arguments** - Configurable switches in the form of `-f` or `--file` that are attached directly to the Parser or to commands.
 
-Each will be described in progressive detail below. For a quick feel for how to setup `argparse` in a Terminal command take a look at the [head](https://github.com/vygr/ChrysaLisp/blob/master/cmd/head.lisp), [tail](https://github.com/vygr/ChrysaLisp/blob/master/cmd/tail.lisp) or [wc](https://github.com/vygr/ChrysaLisp/blob/master/cmd/wc.lisp) commands included in the ChrysaLisp repo. 
-
 ### The basics
 The following is a bare bones example for a command called 'narg' that demonstrates the two built argument switches `-h,--help and -v,--version`. Copy the following as `narg.lisp` to the `cmd/` folder
 
