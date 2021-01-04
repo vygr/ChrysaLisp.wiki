@@ -18,6 +18,11 @@ When you write a terminal command in ChrysaLisp it is common to setup `stdio` an
     (print args)))
 ```
 
+For many simple commands like `echo` you can manage the arguments in your command main or other functions. However; as the complexity of the command argument options increases it becomes more and more complex in managing validations, conversions, etc. by hand. This is where the `argpclz.lisp` library in `lib/argparse/` may benefit you.
+
+## argpclz
+
+
  
 ## argparse
 
