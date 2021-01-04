@@ -1,4 +1,3 @@
-# How to update and rebuild all
 
 ## Linux/MacOS
 1. Fetch the latest Chyrsalisp from GitHub
