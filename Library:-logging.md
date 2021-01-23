@@ -1,3 +1,5 @@
+# INFORMATION IS STALE! NEW LOGGING LIBRARY DOCUMENTATION TBD
+
 ## General
 The logging libraries enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
 
