@@ -1,5 +1,5 @@
 ## General
-The logging libraries enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
+The logging library, `logservice.inc`, enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
 
 ###  Key Concepts
 * **Logger** - the object used to manage messages to the Logging Service
