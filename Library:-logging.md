@@ -25,8 +25,8 @@ Creating an Anchor requires importing the `lib/logging/loganchor.inc` prior to a
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ; log anchor import
-(import "lib/logging/loganchor.inc")      ; 1
-(defq samplogger (log-anchor "logsamp"))  ; 2
+(import "lib/logging/logservice.inc")      ; 1
+(defq samplogger (anchor-logger "logsamp"))  ; 2
 
 ; other imports
 (import "class/lisp.inc")
