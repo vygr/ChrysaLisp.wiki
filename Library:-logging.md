@@ -1,5 +1,3 @@
-# INFORMATION IS STALE! NEW LOGGING LIBRARY DOCUMENTATION TBD
-
 ## General
 The logging libraries enables logging for Lisp commands, applications and libraries and interacts with the [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
 
@@ -51,51 +49,55 @@ Save the file and load up the ChrysaLisp TUI (optionally you can run from the GU
 ```
 
 **Description:**
-1. This imports the `log-anchor` function. The key to using anchors is to ensure that any subsequent imports that create Loggers will inherit from the anchor. If additional imports do not have logging enabled then this import can appear after those.
-2. The `log-anchor` function will either create, if this is the first time ever creating this anchor, a default handler configuration and register it with the LOG_SERVICE or will reuse a previously configured handler for "logsamp". See below for the default configuration. This function returns a Logging object ready to be used to log messages. More information about Anchor registrations can be found in [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
+1. This imports the `anchor-logger` function. The key to using anchors is to ensure that any subsequent imports that create Loggers will inherit from the anchor. If additional imports do not have logging enabled then this import can appear after those.
+2. The `anchor-logger` function will either create, if this is the first time ever creating this anchor, a default handler configuration and register it with the LOG_SERVICE or will reuse a previously configured handler for "logsamp". See below for the default configuration. This function returns a Logging object ready to be used to log messages. More information about Anchor registrations can be found in [Logging Service](https://github.com/vygr/ChrysaLisp/wiki/Service:-Logging).
 3. The `log-info` function sends a log message string to the handler defined by `samplogger`. Other functions for logging can be found in the Loggers section later on this page.
 
 All handlers that are based on files, store the log files in the `ChrysaLisp/logs` folder. Anchor file names are based on the string passed into the `log-anchor` function. Listing the files in that folder shows
 ```
 $ ls -l
-total 24
--rw-r--r--  1 oxnard  staff     0 Oct 30 04:48 applog.log
--rw-r--r--  1 oxnard  staff   376 Nov 11 05:15 logregistry.yaml
--rw-r--r--  1 oxnard  staff   480 Nov 11 05:16 logsamp.log        ; HERE IS OUR NEWLY CREATED FILE
--rw-r--r--  1 oxnard  staff  1815 Nov 11 05:16 logservice.log
--rw-r--r--  1 oxnard  staff     0 Oct 30 04:48 syslog.log
+-rw-r--r--  1 oxnard  staff  19584 Jan 29 07:15 DEBUG-1611397859485175.log
+-rw-r--r--  1 oxnard  staff     60 Jan 23 05:52 applog-1611393686551482.log
+-rw-r--r--  1 oxnard  staff   2545 Jan 29 07:15 logdefs.yaml
+-rw-r--r--  1 oxnard  staff    272 Jan 29 07:15 logsamp-1611922525073047.log    ; <= THIS IS OUR SAMPLE LOG
+-rw-r--r--  1 oxnard  staff      0 Jan 23 04:21 logservice-1611393686551910.log
+-rw-r--r--  1 oxnard  staff    373 Jan 23 05:05 repl-1611393686590632.log
+-rw-r--r--  1 oxnard  staff    132 Jan 24 04:56 rsbug-1611481016860494.log
+-rw-r--r--  1 oxnard  staff      0 Jan 23 04:21 syslog-1611393686552406.log
+-rw-r--r--  1 oxnard  staff   1330 Jan 28 04:27 tui2-1611398433900599.log
+-rw-r--r--  1 oxnard  staff     56 Jan 23 05:52 wc-1611399170359509.log
 
 ; Take a look
 
-$ cat logsamp.log
-Wed Nov 11 10:15:22 UTC 2020 [INFO] logsamp: Arguments for logsamp
-Wed Nov 11 10:15:22 UTC 2020 [INFO] logsamp: Arg_1 = one
-Wed Nov 11 10:15:22 UTC 2020 [INFO] logsamp: Arg_2 = two
-Wed Nov 11 10:15:22 UTC 2020 [INFO] logsamp: Arg_3 = three
+$ cat logsamp-1611922525073047.log
+Fri Jan 29 12:15:25 UTC 2021 [INFO] :logsamp:logsamp Arguments for logsamp
+Fri Jan 29 12:15:25 UTC 2021 [INFO] :logsamp:logsamp Arg 1 = one
+Fri Jan 29 12:15:25 UTC 2021 [INFO] :logsamp:logsamp Arg 2 = two
+Fri Jan 29 12:15:25 UTC 2021 [INFO] :logsamp:logsamp Arg 3 = three
 ```
 
 **Default Configuration:**
-The configuration for `logsamp` is persisted to the `logregistry.yaml` file that is also in the logs directory. Here are the settings and description:
+The configuration for `logsamp` is persisted to the `logdefs.yaml` file that is also in the logs directory. Here are the settings and description:
 
 ```
-$ cat logregistry.yaml
+$ cat logdefs.yaml
 ---
 handlers:
   logsamp:                    ; Key derived from string argument to (log-anchor ...)
     type:      :file          ; Defines the handler is a file stream handler, other option is :console 
     level:     :info          ; What is the threshold for log messages. Info shows :info, :warning, :error and :critical messages
-    file_name: "logsamp"      ; What file name to use for messages
-    rotate:    true           ; WIP: Enable log file rotation
-    maxbytes:  10485760       ; WIP: Will limit log files to this size
-    backups:   10             ; WIP: With rotation enabled, will maintain a circular file set of this count
-    formatter: :standard      ; WIP: Configurable formatter for messages sent to service
+    file_name: logsamp        ; What file name to use for messages
+    rotate:    true           ; Enable log file rotation
+    maxbytes:  10485760       ; Will limit log files to this size
+    backups:   10             ; With rotation enabled, will maintain a circular file set of this count
+    formatter: :standard      ; Configurable formatter for messages sent to service
 ...
 ```
 ### Loggers
 Loggers are established in any module where logging of messages is desired. 
 
 #### Creating the Logger
-As noted prior, the creation of a logger, may inherit from an Anchor handler or optionally use other handlers. Creating a Logger requires importing the `lib/logging/logging.inc`. 
+As noted prior, the creation of a logger, may inherit from an Anchor handler or optionally use other handlers. Creating a Logger requires importing the `lib/logging/logservice.inc`. 
 
 Let's modify our Anchor example to include a 'log aware' library. Presume that the functions of the library 'parse' the command line arguments (just a list).
 
@@ -105,9 +107,9 @@ First create the file `lib/logchld/logchld.inc` and paste the following content:
 ; logchld - an example of logger inheriting from Anchor
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(import "lib/logging/logging.inc")          ; 1
+(import "lib/logging/logservice.inc")          ; 1
 
-(defq chldlog (create-logger "logchld"))    ; 2
+(defq chldlog (logger "logchld"))    ; 2
 
 (defun cmdline-parse (args)
   ; (somefunc args) -> nil
@@ -123,7 +125,7 @@ First create the file `lib/logchld/logchld.inc` and paste the following content:
 ```
 **Description:**
 1. This imports the `logging` functions.
-2. The `create-logger` function will create a logger. The string provided to the argument becomes part of the log message so to easily identify what part of the code it came from.
+2. The `logger` function will create a logger. The string provided to the argument becomes part of the log message so to easily identify what part of the code it came from.
 
 Rework the `logsamp.lisp` code to include the new library and call its functions. 
 ```lisp
@@ -135,8 +137,8 @@ Rework the `logsamp.lisp` code to include the new library and call its functions
 (import "class/lisp.inc")
 
 ; log anchor import
-(import "lib/logging/loganchor.inc")      ; 1
-(defq samplogger (log-anchor "logsamp"))  ; 2
+(import "lib/logging/logservice.inc")      ; 1
+(defq samplogger (anchor-logger "logsamp"))  ; 2
 
 ; Child imports modules
 (import "lib/logchld/logchld.inc")        ; 3
